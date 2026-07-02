@@ -7,7 +7,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
 
-    image: gemini-backend:v2
+    image: gemini-backend
 
     env_file:
       - ./backend/.env
@@ -29,7 +29,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
 
-    image: react-frontend:v4
+    image: react-frontend
 
     depends_on:
       - backend
