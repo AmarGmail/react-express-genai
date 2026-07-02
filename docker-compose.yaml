@@ -1,0 +1,51 @@
+services:
+
+  backend:
+    container_name: backend-express-app
+
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    image: gemini-backend:v2
+
+    env_file:
+      - ./backend/.env
+
+    expose:
+      - "3000"
+
+    restart:
+      unless-stopped
+    
+    networks:
+      - genai-net
+
+
+  frontend:
+    container_name: frontend-react-app
+
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: react-frontend:v4
+
+    depends_on:
+      - backend
+
+    env_file:
+      - ./frontend/.env
+
+    ports:
+      - "8081:80"
+
+    restart:
+      unless-stopped
+    
+    networks:
+      - genai-net
+
+networks:
+  genai-net:
+    driver: bridge
