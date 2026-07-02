@@ -16,7 +16,8 @@ function App() {
     try {
 
       setLoading(true);
-      const apiResponse = await fetch(`${import.meta.env.VITE_API_URL}/generate`, {
+      //const apiResponse = await fetch(`${import.meta.env.VITE_API_URL}/generate`, {
+      const apiResponse = await fetch("/generate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
