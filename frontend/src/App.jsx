@@ -4,6 +4,45 @@ function App() {
 
   const [prompt, setPrompt] = useState("");
   const [response, setResponse] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const askGemini = async () => {
+
+    if (!prompt.trim()) {
+    alert("Please enter a prompt.");
+    return;
+    }
+
+    try {
+
+      setLoading(true);
+      const apiResponse = await fetch("http://localhost:3000/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ 
+          prompt: prompt
+        })
+        
+      });
+
+      const data = await apiResponse.json();
+      if (!apiResponse.ok) {
+        setResponse(data.error || "Error contacting backend");
+      } else {
+        setResponse(data.answer);
+      }
+      setLoading(false);
+
+    } catch (err) {
+      setLoading(false);
+      console.error("Error:", err);
+      setResponse("Error contacting backend");
+    }
+
+  };
+
 
   return (
     <div style={{ width: "700px", margin: "40px auto" }}>
@@ -18,8 +57,12 @@ function App() {
       />
       <br /><br />
 
-      <button>
-        Ask Gemini
+      <button
+        onClick={askGemini}
+        disabled={loading}
+      >
+      
+      {loading ? "Loading..." : "Ask Gemini"}
       </button>
 
       <hr />
@@ -33,6 +76,7 @@ function App() {
     </ div>
 
   );
+
 }
 
 export default App;
