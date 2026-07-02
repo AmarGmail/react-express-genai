@@ -16,7 +16,7 @@ function App() {
     try {
 
       setLoading(true);
-      const apiResponse = await fetch("http://localhost:3000/generate", {
+      const apiResponse = await fetch(`${import.meta.env.VITE_API_URL}/generate`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -33,12 +33,12 @@ function App() {
       } else {
         setResponse(data.answer);
       }
-      setLoading(false);
 
     } catch (err) {
-      setLoading(false);
       console.error("Error:", err);
       setResponse("Error contacting backend");
+    } finally {
+      setLoading(false);
     }
 
   };
